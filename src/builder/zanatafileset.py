@@ -88,8 +88,7 @@ class ZanataFileSet(FileSet):
             filename = "{0}-ca.tmx".format(project_id)
             filename = os.path.join(self.temp_dir, filename)
 
-            DownloadFile().get_file(url, filename, headers)
-            return True
+            return DownloadFile().get_file(url, filename, headers)
 
         except Exception as detail:
             if report_error:

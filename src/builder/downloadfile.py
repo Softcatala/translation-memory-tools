@@ -86,7 +86,9 @@ class DownloadFile(object):
             with self.urlopen_with_retry(url, headers) as infile:
                 with open(filename, "wb") as output:
                     output.write(infile.read())
+            return True
         except Exception:
             msg = "Error downloading file '{0}' to {1}".format(url, filename)
             logging.error(msg)
             self._remove_incomplete_file(filename)
+            return False
