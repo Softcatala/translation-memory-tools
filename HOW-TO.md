@@ -67,6 +67,21 @@ The _pattern_ field is a Python regular expression. You can use sites like https
 
 _Note: notice you need to scape the ```\``` char._
 
+# Cleaning up entries
+
+Two optional fileset fields control how PO entries are processed:
+
+* `"po_preprocessing": "remove_untranslated"`: removes the entries where the source and the translation are identical (`msgid == msgstr`). Note that it also removes legitimate identical translations (e.g. proper names).
+* `"duplicates": "msgctxt"`: when a PO file has several entries with the same `msgid`, adds a numeric `msgctxt` to the repeated ones so that they are kept instead of merged.
+
+```
+"telegram": {
+    "url": "https://github.com/Ecron/telegram-strings.git",
+    "type": "git",
+    "po_preprocessing": "remove_untranslated"
+}
+```
+
 # Converting files
 
 The system works internally using PO files, then all the files that downloads it tries to convert them to PO files. 
