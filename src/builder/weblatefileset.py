@@ -106,11 +106,16 @@ class WeblateFileSet(FileSet):
         url = urllib.parse.urljoin(
             self.url, f"/api/components/{slug}/{component}/translations/"
         )
-        while url is not None:
-            data = self._api_json_call(url)
-            if any(t["language_code"] == language for t in data["results"]):
-                return True
-            url = data["next"]
+        try:
+            while url is not None:
+                data = self._api_json_call(url)
+                if any(t["language_code"] == language for t in data["results"]):
+                    return True
+                url = data["next"]
+        except Exception as detail:
+            logging.error(
+                f"WeblateFileSet._component_has_language {url} - error: {detail}"
+            )
         return False
 
     def _get_headers(self):
