@@ -1,7 +1,7 @@
 {
     "project": "RawTherapee",
     "license": "GPL-3.0-or-later",
-    "projectweb": "https://rawpedia.rawtherapee.com/Translating_RawTherapee",
+    "projectweb": "https://rawpedia.pixls.us/translating_rawtherapee/",
     "fileset": {
         "RawTherapee": {
             "url": "https://raw.githubusercontent.com/pereorga/software-translations/master/rawtherapee/ca.po",
