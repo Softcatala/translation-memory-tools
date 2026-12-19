@@ -21,6 +21,7 @@
 
 import logging
 import os
+import shutil
 import datetime
 import sys
 from optparse import OptionParser
@@ -203,6 +204,7 @@ if __name__ == "__main__":
     ) = read_parameters()
 
     init_logging(del_logs)
+    shutil.rmtree("output/cache", ignore_errors=True)
     projects.set_out_directory(out_directory)
     create_output_dir(out_directory)
 

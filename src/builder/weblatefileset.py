@@ -102,6 +102,22 @@ class WeblateFileSet(FileSet):
 
         return components
 
+    def _component_has_language(self, slug, component, language):
+        url = urllib.parse.urljoin(
+            self.url, f"/api/components/{slug}/{component}/translations/"
+        )
+        try:
+            while url is not None:
+                data = self._api_json_call(url)
+                if any(t["language_code"] == language for t in data["results"]):
+                    return True
+                url = data["next"]
+        except Exception as detail:
+            logging.error(
+                f"WeblateFileSet._component_has_language {url} - error: {detail}"
+            )
+        return False
+
     def _get_headers(self):
         token = self._get_auth_api_token()
         headers = {"Authorization": f"Token {token}"}
@@ -179,6 +195,8 @@ class WeblateFileSet(FileSet):
             components = _d["components"]
             language = _d["language"]
             for component in components:
+                if not self._component_has_language(slug, component, language):
+                    continue
                 self._get_file(slug, component, language)
 
         self.build()
