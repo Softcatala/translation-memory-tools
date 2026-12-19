@@ -24,6 +24,22 @@ from unittest.mock import patch
 
 class TestWeblateFileSet(unittest.TestCase):
     @patch("builder.weblatefileset.WeblateFileSet._api_json_call")
+    def test_component_uses_weblate_language_code(self, mock_api_json_call):
+        mock_api_json_call.return_value = {
+            "results": [{"language": {"code": "ca"}, "language_code": "ca-ES"}],
+            "next": None,
+        }
+        weblate = WeblateFileSet(
+            "project_test", "test_id", "name", "no_url", "filename.po"
+        )
+        self.assertTrue(
+            weblate._component_has_language("debian-handbook", "00a_preface", "ca")
+        )
+        self.assertFalse(
+            weblate._component_has_language("debian-handbook", "00a_preface", "fr")
+        )
+
+    @patch("builder.weblatefileset.WeblateFileSet._api_json_call")
     def test_get_catalan_language_ca_es(self, mock_api_json_call):
         mock_api_json_call.return_value = [
             {"code": "en", "translated": 10},

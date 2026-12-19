@@ -109,7 +109,8 @@ class WeblateFileSet(FileSet):
         try:
             while url is not None:
                 data = self._api_json_call(url)
-                if any(t["language_code"] == language for t in data["results"]):
+                # The file locale (ca-ES) can differ from Weblate's language code (ca).
+                if any(t["language"]["code"] == language for t in data["results"]):
                     return True
                 url = data["next"]
         except Exception as detail:
