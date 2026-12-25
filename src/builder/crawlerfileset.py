@@ -17,7 +17,9 @@
 # Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 # Boston, MA 02111-1307, USA.
 
+import logging
 import os
+import urllib.parse
 
 from .crawler import Crawler
 from .downloadfile import DownloadFile
@@ -29,7 +31,16 @@ class CrawlFileSet(FileSet):
     def _download_links(self, links, directory):
         for link in links:
             if self.is_retrieval_pattern(link):
-                filename = os.path.join(directory, link.split("/")[-1])
+                basename = os.path.basename(urllib.parse.urlparse(link).path)
+                if not basename or basename in (".", ".."):
+                    logging.error(
+                        "CrawlFileSet._download_links: Skipping unsafe link '{0}'".format(
+                            link
+                        )
+                    )
+                    continue
+
+                filename = os.path.join(directory, basename)
 
                 download = DownloadFile()
                 download.get_file(link, filename)
